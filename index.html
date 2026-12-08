@@ -147,35 +147,42 @@
                             <td><input type="checkbox" class="product-checkbox" checked onchange="calculateTotals()"></td>
                             <td><input type="text" class="product-name-input" value="Multi Line Powerdialer - Unlimited Minutes"></td>
                             <td><input type="number" class="qty" value="0" min="0" oninput="calculateTotals()"></td>
-                            <td>$<input type="number" class="price-input unit-price" value="165" min="0" step="0.01" oninput="calculateTotals()"></td>
+                            <td>$<input type="number" class="price-input unit-price" value="185" min="0" step="0.01" oninput="calculateTotals()"></td>
                             <td class="line-total">$0.00</td>
                         </tr>
                         <tr data-product="ai-detect">
                             <td><input type="checkbox" class="product-checkbox" checked onchange="calculateTotals()"></td>
-                            <td><input type="text" class="product-name-input" value="AI Human Detect - Unlimited Minutes"></td>
-                            <td><input type="number" class="qty" value="0" min="0" oninput="calculateTotals()"></td>
-                            <td>$<input type="number" class="price-input unit-price" value="215" min="0" step="0.01" oninput="calculateTotals()"></td>
-                            <td class="line-total">$0.00</td>
-                        </tr>
-                        <tr data-product="connection-boost">
-                            <td><input type="checkbox" class="product-checkbox" checked onchange="calculateTotals()"></td>
-                            <td><input type="text" class="product-name-input" value="Connection Boost"></td>
+                            <td><div><span style="display:inline-block;background:#111;color:#fff;font-size:9px;font-weight:700;letter-spacing:0.5px;padding:2px 6px;border-radius:3px;margin-bottom:6px;text-transform:uppercase;">Add On</span></div><input type="text" class="product-name-input" value="AI Human Detect - Unlimited Minutes"></td>
                             <td><input type="number" class="qty" value="0" min="0" oninput="calculateTotals()"></td>
                             <td>$<input type="number" class="price-input unit-price" value="50" min="0" step="0.01" oninput="calculateTotals()"></td>
                             <td class="line-total">$0.00</td>
                         </tr>
-                        <tr data-product="conversational-intel">
+                        <tr data-product="connection-boost-core">
                             <td><input type="checkbox" class="product-checkbox" checked onchange="calculateTotals()"></td>
-                            <td><input type="text" class="product-name-input" value="Conversational Intelligence"></td>
+                            <td><div><span style="display:inline-block;background:#111;color:#fff;font-size:9px;font-weight:700;letter-spacing:0.5px;padding:2px 6px;border-radius:3px;margin-bottom:6px;text-transform:uppercase;">Add On</span></div><input type="text" class="product-name-input" value="Connection Boost Core"></td>
                             <td><input type="number" class="qty" value="0" min="0" oninput="calculateTotals()"></td>
                             <td>$<input type="number" class="price-input unit-price" value="50" min="0" step="0.01" oninput="calculateTotals()"></td>
                             <td class="line-total">$0.00</td>
                         </tr>
-                        <tr data-product="dnc">
+                        <tr data-product="connection-boost-pro">
                             <td><input type="checkbox" class="product-checkbox" checked onchange="calculateTotals()"></td>
-                            <td><input type="text" class="product-name-input" value="DNC Compliance"></td>
+                            <td><div><span style="display:inline-block;background:#111;color:#fff;font-size:9px;font-weight:700;letter-spacing:0.5px;padding:2px 6px;border-radius:3px;margin-bottom:6px;text-transform:uppercase;">Add On</span></div><input type="text" class="product-name-input" value="Connection Boost Pro"></td>
                             <td><input type="number" class="qty" value="0" min="0" oninput="calculateTotals()"></td>
-                            <td>$<input type="number" class="price-input unit-price" value="20" min="0" step="0.01" oninput="calculateTotals()"></td>
+                            <td>$<input type="number" class="price-input unit-price" value="100" min="0" step="0.01" oninput="calculateTotals()"></td>
+                            <td class="line-total">$0.00</td>
+                        </tr>
+                        <tr data-product="connection-boost-enterprise">
+                            <td><input type="checkbox" class="product-checkbox" checked onchange="calculateTotals()"></td>
+                            <td><div><span style="display:inline-block;background:#111;color:#fff;font-size:9px;font-weight:700;letter-spacing:0.5px;padding:2px 6px;border-radius:3px;margin-bottom:6px;text-transform:uppercase;">Add On</span></div><input type="text" class="product-name-input" value="Connection Boost Enterprise"></td>
+                            <td><input type="number" class="qty" value="0" min="0" oninput="calculateTotals()"></td>
+                            <td>$<input type="number" class="price-input unit-price" value="50" min="0" step="0.01" oninput="calculateTotals()"></td>
+                            <td class="line-total">$0.00</td>
+                        </tr>
+                        <tr data-product="ai-number-set">
+                            <td><input type="checkbox" class="product-checkbox" checked onchange="calculateTotals()"></td>
+                            <td><input type="text" class="product-name-input" value="AI Number Set"></td>
+                            <td><input type="number" class="qty" value="0" min="0" oninput="calculateTotals()"></td>
+                            <td>$<input type="number" class="price-input unit-price" value="500" min="0" step="0.01" oninput="calculateTotals()"></td>
                             <td class="line-total">$0.00</td>
                         </tr>
                         <tr data-product="phone-numbers" data-no-discount="true">
@@ -381,10 +388,10 @@
             for (var i = 0; i < qtyInputs.length; i++) qtyInputs[i].value = '0';
             var checkboxes = document.querySelectorAll('.product-checkbox');
             for (var i = 0; i < checkboxes.length; i++) checkboxes[i].checked = true;
-            var defaultNames = ['Basic (Admin)', 'Professional Plan - Unlimited Minutes', 'Single Line Powerdialer - Unlimited Minutes', 'Multi Line Powerdialer - Unlimited Minutes', 'AI Human Detect - Unlimited Minutes', 'Connection Boost', 'Conversational Intelligence', 'DNC Compliance', 'Connection Boost Premium (Private Number Pool)', 'Phone Numbers'];
+            var defaultNames = ['Basic (Admin)', 'Professional Plan - Unlimited Minutes', 'Single Line Powerdialer - Unlimited Minutes', 'Multi Line Powerdialer - Unlimited Minutes', 'AI Human Detect - Unlimited Minutes', 'Connection Boost Core', 'Connection Boost Pro', 'Connection Boost Enterprise', 'AI Number Set', 'Phone Numbers'];
             var productNames = document.querySelectorAll('.product-name-input');
             for (var i = 0; i < productNames.length; i++) productNames[i].value = defaultNames[i];
-            var defaultPrices = [15, 95, 145, 185, 215, 50, 50, 20, 500, 5];
+            var defaultPrices = [15, 95, 145, 185, 50, 50, 100, 50, 500, 5];
             var priceInputs = document.querySelectorAll('.unit-price');
             for (var i = 0; i < priceInputs.length; i++) priceInputs[i].value = defaultPrices[i];
             var rows = document.querySelectorAll('#productsTable tbody tr[data-product]');
