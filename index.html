@@ -106,6 +106,13 @@
                         <label for="discountPercent">Discount Percentage</label>
                         <input type="number" id="discountPercent" value="0" min="0" max="100" step="1" oninput="calculateTotals()" placeholder="0">
                     </div>
+                    <div class="control-item">
+                        <label for="payingByCard">Paying by Credit Card?</label>
+                        <select id="payingByCard" onchange="calculateTotals()">
+                            <option value="yes" selected>Yes (3% fee)</option>
+                            <option value="no">No - ACH</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
@@ -218,6 +225,7 @@
                         <div class="billing-period" id="finalBillingLabel">Monthly Payment</div>
                         <div class="total-price" id="finalTotal">$0.00</div>
                         <div class="price-label" id="finalLabel">per month</div>
+                        <div id="ccFeeLine" style="font-size:14px;color:#2d3748;margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0;">Includes 3% credit card fee: <strong id="ccFee">$0.00</strong></div>
                     </div>
                 </div>
             </div>
@@ -352,7 +360,11 @@
             document.getElementById('monthlySubtotal').textContent = fmt(monthlySubtotal);
             document.getElementById('monthlyDiscounted').textContent = fmt(monthlyDiscounted);
             document.getElementById('savingsText').textContent = discountPercent + '% Savings';
-            document.getElementById('finalTotal').textContent = fmt(finalTotal);
+            var payingByCard = document.getElementById('payingByCard').value === 'yes';
+            var ccFee = payingByCard ? Math.round(finalTotal * 0.03 * 100) / 100 : 0;
+            document.getElementById('finalTotal').textContent = fmt(finalTotal + ccFee);
+            document.getElementById('ccFee').textContent = fmt(ccFee);
+            document.getElementById('ccFeeLine').style.display = payingByCard ? 'block' : 'none';
             document.getElementById('finalBillingLabel').textContent = labelMap[billingCycle];
             document.getElementById('finalLabel').textContent = periodMap[billingCycle];
 
@@ -384,6 +396,7 @@
             document.getElementById('clientName').value = '';
             document.getElementById('billingCycle').value = 'monthly';
             document.getElementById('discountPercent').value = '0';
+            document.getElementById('payingByCard').value = 'yes';
             var qtyInputs = document.querySelectorAll('.qty');
             for (var i = 0; i < qtyInputs.length; i++) qtyInputs[i].value = '0';
             var checkboxes = document.querySelectorAll('.product-checkbox');
